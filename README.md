@@ -60,7 +60,7 @@ Current collections:
 | Brand assets | **SVG, JPEG and generated PNG files** | Brand mark, compact icons, favicon and social preview assets stored under `public/`. |
 | Font delivery | **Self-hosted WOFF2** | Avoids a runtime dependency on an external font CDN. |
 
-The `npm run generate:assets` script reads the source brand SVG, creates 16 × 16 and 32 × 32 favicons plus a 180 × 180 Apple touch icon, and composites the 1200 × 630 Open Graph JPEG. The generated files are written to `public/` and excluded from Git where appropriate.
+The `npm run generate:assets` script reads the source brand SVG, creates 16 × 16 and 32 × 32 favicons plus a 180 × 180 Apple touch icon, and writes the 1200 × 630 Open Graph JPEG to `public/brand/tse-agency-og.jpg`, the path used by the shared page metadata. The favicon PNG exports are generated during the build and excluded from Git.
 
 ### SEO and discoverability
 
