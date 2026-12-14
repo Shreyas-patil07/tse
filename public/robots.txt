@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tseagency.in/sitemap-index.xml
+Sitemap: https://tse-agency-pr-ee53.vercel.app/sitemap-index.xml
