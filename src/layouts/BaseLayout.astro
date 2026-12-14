@@ -16,7 +16,10 @@ const {
   noindex = false,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).toString();
-const socialImage = "https://head.tse-agency.pages.dev/brand/tse-agency-og.jpg?v=20261214";
+const previewOrigin = process.env.VERCEL_ENV === "preview" && process.env.VERCEL_URL
+  ? `https://${process.env.VERCEL_URL}`
+  : site.url;
+const socialImage = new URL("/brand/tse-agency-og.jpg", previewOrigin).toString();
 const socialImageAlt = "TSE Agency — Business & Technology Consultancy and Solutions";
 const organizationSchema = {
   "@context": "https://schema.org",
