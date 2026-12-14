@@ -1,0 +1,32 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import SiteHeader from "@/components/SiteHeader.astro";
+import SiteFooter from "@/components/SiteFooter.astro";
+
+interface Props {
+  title: string;
+  summary: string;
+  eyebrow?: string;
+}
+
+const { title, summary, eyebrow = "TSE Agency · Company information" } = Astro.props;
+---
+<BaseLayout title={`${title} | TSE Agency`} description={summary}>
+  <SiteHeader />
+  <main class="inner-page legal-page">
+    <section class="legal-hero">
+      <div class="container legal-hero-inner">
+        <p class="eyebrow eyebrow-light">{eyebrow}</p>
+        <h1>{title}</h1>
+        <p class="legal-hero-summary">{summary}</p>
+        <p class="legal-updated">Last updated: 13 December 2026</p>
+      </div>
+    </section>
+    <section class="legal-body">
+      <div class="container legal-body-inner">
+        <slot />
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
+</BaseLayout>

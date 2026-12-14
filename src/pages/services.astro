@@ -1,0 +1,51 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import SiteHeader from "@/components/SiteHeader.astro";
+import SiteFooter from "@/components/SiteFooter.astro";
+import { serviceAreas } from "@/config/content";
+---
+<BaseLayout
+  title="Services | TSE Agency"
+  description="Explore TSE Agency's business strategy, digital product, brand growth and automation services."
+>
+  <SiteHeader />
+  <main class="inner-page services-page">
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <p class="eyebrow">Services</p>
+        <h1>Clarity in strategy.<br /><em>Care in execution.</em></h1>
+        <p class="page-hero-lead">Four connected practice areas to help businesses make better decisions, build useful digital experiences and improve the way work gets done.</p>
+      </div>
+    </section>
+
+    <section class="services-list section-pad">
+      <div class="container">
+        {serviceAreas.map((service) => (
+          <article class="service-detail" id={service.slug}>
+            <div class="service-detail-index">
+              <span>{service.number}</span>
+              <p>{service.category}</p>
+            </div>
+            <div class="service-detail-main">
+              <p class="service-detail-short">{service.short}</p>
+              <h2>{service.title}</h2>
+              <p class="service-detail-description">{service.detail}</p>
+              <ul class="service-capabilities">
+                {service.capabilities.map((capability) => <li>{capability}</li>)}
+              </ul>
+            </div>
+            <a class="service-detail-link" href="/contact" aria-label={"Discuss " + service.title}>Discuss this area <span aria-hidden="true">↗</span></a>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="services-cta">
+      <div class="container services-cta-inner">
+        <div><p class="eyebrow eyebrow-light">Not sure where to start?</p><h2>Start with the<br /><em>problem to solve.</em></h2></div>
+        <div><p>Tell us what is not working, what you want to build or where you see an opportunity. We can work out the right starting point together.</p><a class="button button-light" href="/contact">Talk through a project <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
+</BaseLayout>

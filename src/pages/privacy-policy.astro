@@ -1,0 +1,73 @@
+---
+import LegalPageLayout from "@/layouts/LegalPageLayout.astro";
+import { site } from "@/config/site";
+---
+<LegalPageLayout
+  title="Privacy Policy"
+  eyebrow="Privacy · Personal information"
+  summary="How TSE Agency collects, uses and protects information when you browse this website or contact us."
+>
+  <p class="legal-lead">TSE Agency respects your privacy. This policy explains the information that may be handled when you use this website, submit an enquiry or communicate with us.</p>
+
+  <section>
+    <h2>1. Who this policy applies to</h2>
+    <p>This policy applies to visitors to the TSE Agency website and people who contact us about our consultancy, design, technology or related services. In this policy, “TSE Agency”, “we”, “us” and “our” refer to the business operating this website from Mumbai, India.</p>
+    <p>For privacy questions or requests, contact <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+  </section>
+
+  <section>
+    <h2>2. Information we may collect</h2>
+    <p><strong>Information you provide:</strong> When you use the enquiry form, it asks for your name, email address and message. A company name is optional. When you contact us directly, we may receive the contact details and information you choose to include in that communication.</p>
+    <p><strong>Website and security information:</strong> Our hosting, network and security providers may process technical information associated with a request, such as browser or device details, IP address, request metadata and security signals, to deliver the website and protect it from abuse.</p>
+    <p><strong>Anti-bot verification:</strong> Where enabled, the enquiry form uses Cloudflare Turnstile to help distinguish genuine submissions from automated traffic. The verification provider may process browser and device signals for this purpose.</p>
+    <p><strong>Website analytics:</strong> Cloudflare Web Analytics may be enabled through the website configuration. When enabled, the analytics provider processes website usage information to provide traffic reporting.</p>
+  </section>
+
+  <section>
+    <h2>3. How we use information</h2>
+    <p>We may use information to:</p>
+    <ul>
+      <li>Respond to enquiries and requests for information.</li>
+      <li>Discuss, scope, deliver and support services that you ask us to provide.</li>
+      <li>Communicate about proposals, projects, appointments and related matters.</li>
+      <li>Operate, maintain and improve the website and its enquiry experience.</li>
+      <li>Detect spam, misuse, unauthorised activity and technical issues.</li>
+      <li>Maintain business records and meet applicable legal obligations.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>4. How information is shared</h2>
+    <p>We do not sell personal information. We may share relevant information with service providers that help us host, secure, operate or analyse the website, process enquiry communications, or deliver an agreed service. These providers should receive only the information needed for their role and may process it under their own service terms and privacy documentation.</p>
+    <p>We may also disclose information when required by law, to respond to valid legal requests, to protect rights and safety, or as part of a business restructuring. We do not make information public simply because you submit an enquiry.</p>
+  </section>
+
+  <section>
+    <h2>5. Retention and security</h2>
+    <p>We retain enquiry and business communication information for as long as reasonably necessary to respond, manage a potential or active engagement, maintain appropriate records, resolve disputes and meet applicable legal requirements. The appropriate period depends on the context; this website does not promise a single fixed retention period.</p>
+    <p>We use reasonable administrative and technical measures appropriate to the nature of the information and the way it is handled. No website, transmission method or storage system can be guaranteed to be completely secure.</p>
+  </section>
+
+  <section>
+    <h2>6. International processing and third-party services</h2>
+    <p>Some website infrastructure and service providers may process information in locations outside your state or country. Where this occurs, the relevant provider's systems and terms may apply. Links to third-party websites are provided for convenience; their privacy practices are governed by their own policies.</p>
+  </section>
+
+  <section>
+    <h2>7. Your choices and requests</h2>
+    <p>You can choose not to submit the website enquiry form and instead contact us directly. You may also write to us to request access to, correction of, or deletion of personal information that we hold, or to raise a privacy concern. We may need to verify your identity and may retain information where a lawful or legitimate business requirement applies.</p>
+    <p>Contact: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+  </section>
+
+  <section>
+    <h2>8. Children</h2>
+    <p>This website and our business services are intended for organisations and adults acting in a professional or personal capacity. We do not knowingly seek personal information from children through the website.</p>
+  </section>
+
+  <section>
+    <h2>9. Changes to this policy</h2>
+    <p>We may update this policy when our website, services or practices change. The revised version will be published on this page with an updated date. Please review it periodically.</p>
+  </section>
+
+  <p class="legal-contact-note">Privacy contact: <a href={`mailto:${site.email}`}>{site.email}</a> · Mumbai, India</p>
+</LegalPageLayout>

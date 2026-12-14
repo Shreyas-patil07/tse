@@ -1,0 +1,95 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import SiteHeader from "@/components/SiteHeader.astro";
+import SiteFooter from "@/components/SiteFooter.astro";
+import { workingPrinciples } from "@/config/content";
+
+const [caseEntries, teamEntries] = await Promise.all([
+  getCollection("caseStudies", ({ data }) => !data.draft),
+  getCollection("team", ({ data }) => !data.draft),
+]);
+const caseStudies = caseEntries.sort((a, b) => a.data.order - b.data.order);
+const team = teamEntries.sort((a, b) => a.data.order - b.data.order);
+---
+<BaseLayout
+  title="About TSE Agency | Business & Technology"
+  description="Learn about TSE Agency's business-first approach to strategy, design and technology."
+>
+  <SiteHeader />
+  <main class="inner-page about-page">
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <p class="eyebrow">About TSE</p>
+        <h1>Business thinking.<br /><em>Built into the details.</em></h1>
+        <p class="page-hero-lead">TSE Agency brings strategy, design and technology into one conversation—so the solution makes sense for the business and the people who use it.</p>
+      </div>
+    </section>
+
+    <section class="about-statement section-pad">
+      <div class="container about-statement-grid">
+        <p class="about-statement-label">Our point of view</p>
+        <div>
+          <h2>The right solution is not the most complicated one. It is the one that <em>works for the people and the business.</em></h2>
+          <p>Digital projects often cross disciplines. A brand decision shapes an experience. An experience depends on technology. Technology has to fit the way an organization operates. We bring those decisions together early, rather than treating them as disconnected tasks.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-principles section-pad">
+      <div class="container about-principles-grid">
+        <div><p class="eyebrow">What guides the work</p><h2>Principles are<br /><em>practical standards.</em></h2><p class="about-principles-intro">The way a project is delivered matters as much as what is delivered.</p></div>
+        <div class="principle-list">
+          {workingPrinciples.map((principle) => (
+            <article class="principle-row">
+              <span class="principle-number">{principle.number}</span>
+              <div><h3>{principle.title}</h3><p>{principle.description}</p></div>
+              <span class="principle-arrow" aria-hidden="true">↗</span>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {caseStudies.length > 0 && (
+      <section class="case-studies-section section-pad">
+        <div class="container">
+          <div class="section-heading-copy"><p class="eyebrow">Selected work</p><h2>Work grounded in <em>real outcomes.</em></h2></div>
+          <div class="case-study-grid">
+            {caseStudies.map((entry) => (
+              <article class="case-study-card">
+                <p class="card-overline">{entry.data.industry || "Case study"} {entry.data.year ? "· " + entry.data.year : ""}</p>
+                <h3>{entry.data.title}</h3><p>{entry.data.summary}</p>
+                <div class="case-tags">{entry.data.services.map((service) => <span>{service}</span>)}</div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    {team.length > 0 && (
+      <section class="team-section section-pad">
+        <div class="container">
+          <div class="section-heading-copy"><p class="eyebrow">The people</p><h2>Who you will <em>work with.</em></h2></div>
+          <div class="team-grid">
+            {team.map((person) => (
+              <article class="team-card">
+                {person.data.image && <img src={person.data.image} alt={person.data.name} width="480" height="480" loading="lazy" />}
+                <h3>{person.data.name}</h3><p class="team-role">{person.data.role}</p><p>{person.data.bio}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <section class="about-cta">
+      <div class="container about-cta-inner">
+        <p>Have a challenge that crosses business and technology?</p>
+        <a class="button button-primary" href="/contact">Let's talk <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
+</BaseLayout>

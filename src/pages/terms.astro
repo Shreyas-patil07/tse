@@ -1,0 +1,75 @@
+---
+import LegalPageLayout from "@/layouts/LegalPageLayout.astro";
+import { site } from "@/config/site";
+---
+<LegalPageLayout
+  title="Terms of Engagement"
+  eyebrow="Working together · Service terms"
+  summary="The general principles that apply when you browse this website, discuss a project or engage TSE Agency."
+>
+  <p class="legal-lead">These terms explain the general basis on which TSE Agency discusses and provides business, design and technology services. A signed agreement, accepted proposal or statement of work may set additional terms for a particular engagement.</p>
+
+  <section>
+    <h2>1. Website use</h2>
+    <p>You may use this website for lawful purposes and to learn about TSE Agency or enquire about our services. You must not misuse the website, attempt unauthorised access, interfere with its operation, introduce malicious code or use it in a way that violates applicable law or another party's rights.</p>
+  </section>
+
+  <section>
+    <h2>2. Enquiries and proposals</h2>
+    <p>Submitting an enquiry does not create a client relationship or oblige either party to proceed with a project. Any proposal is subject to its stated validity period and becomes the basis for work only when accepted in the manner specified in that proposal or a separate written agreement.</p>
+  </section>
+
+  <section>
+    <h2>3. Scope, delivery and changes</h2>
+    <p>The scope of services, deliverables, milestones, dependencies, review cycles, fees and target dates should be recorded in the applicable proposal, statement of work or written agreement. Requests outside the agreed scope may require a revised estimate, timeline or written change approval.</p>
+    <p>Delivery dates depend on timely access, information, decisions, approvals and feedback from the client, as well as any third-party dependencies. We will communicate material changes or blockers as they arise.</p>
+  </section>
+
+  <section>
+    <h2>4. Client responsibilities</h2>
+    <p>You are responsible for providing accurate information, appointing people who can make project decisions, securing rights to the materials you provide, reviewing deliverables and supplying access or approvals that are reasonably required for the agreed work. You should not provide passwords or sensitive credentials through the public enquiry form.</p>
+  </section>
+
+  <section>
+    <h2>5. Fees and payment</h2>
+    <p>Fees, taxes, payment schedules, expenses, payment methods and any late-payment provisions will be stated in the relevant proposal or agreement. Work may be paused where agreed payments, approvals or essential inputs are materially overdue, subject to the terms of the applicable agreement.</p>
+  </section>
+
+  <section>
+    <h2>6. Intellectual property and materials</h2>
+    <p>Ownership, licence rights and permitted use of deliverables, source files, designs, documentation, pre-existing materials and third-party components must be set out in the applicable proposal or agreement. Unless those written terms say otherwise, no transfer of ownership should be assumed merely because a draft, preview or proposal has been shared.</p>
+    <p>You remain responsible for having the rights needed for materials, data, names, marks and other content that you provide to us.</p>
+  </section>
+
+  <section>
+    <h2>7. Confidentiality and data</h2>
+    <p>Each party should protect non-public information received from the other and use it only for the purpose for which it was shared, subject to any separate confidentiality agreement and applicable law. The handling of personal information through this website is described in our <a href="/privacy-policy">Privacy Policy</a>. Project-specific data handling requirements should be agreed in writing before relevant data is shared.</p>
+  </section>
+
+  <section>
+    <h2>8. Third-party services</h2>
+    <p>A project may rely on hosting platforms, payment services, APIs, software libraries, analytics tools or other third-party products. Those services are subject to their own terms, availability and policies. Unless specifically agreed in writing, TSE Agency does not control third-party services or guarantee their uninterrupted operation.</p>
+  </section>
+
+  <section>
+    <h2>9. Reviews, acceptance and support</h2>
+    <p>Review procedures, acceptance criteria, warranty or correction periods, maintenance, support hours and ongoing service commitments should be documented in the applicable project agreement. A completed handover does not automatically include indefinite maintenance or new feature work unless that has been agreed.</p>
+  </section>
+
+  <section>
+    <h2>10. Suspension and termination</h2>
+    <p>Suspension, termination, outstanding fees, delivery of work in progress and return or deletion of information will be handled in accordance with the relevant proposal or agreement. If no separate agreement exists, the parties should resolve these matters in writing before work proceeds.</p>
+  </section>
+
+  <section>
+    <h2>11. Website content and availability</h2>
+    <p>Website content is provided for general information and may change without notice. We aim to keep the website useful and available, but do not warrant that it will always be uninterrupted, error-free or suitable for every purpose. Service descriptions are not a binding offer unless incorporated into an accepted proposal or agreement.</p>
+  </section>
+
+  <section>
+    <h2>12. Applicable law and order of precedence</h2>
+    <p>These general website terms are intended to be read consistently with applicable laws in India. Any project-specific signed agreement or accepted statement of work takes precedence over these general terms to the extent of an inconsistency. Any dispute forum or additional legal provisions for a particular engagement should be expressly recorded in that agreement.</p>
+  </section>
+
+  <p class="legal-contact-note">Questions about these terms: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+</LegalPageLayout>

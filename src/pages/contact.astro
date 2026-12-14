@@ -1,0 +1,58 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import SiteHeader from "@/components/SiteHeader.astro";
+import SiteFooter from "@/components/SiteFooter.astro";
+import ContactForm from "@/components/ContactForm.astro";
+import { site, whatsappUrl } from "@/config/site";
+
+const faqEntries = await getCollection("faqs", ({ data }) => !data.draft);
+const faqs = faqEntries.sort((a, b) => a.data.order - b.data.order);
+---
+<BaseLayout
+  title="Contact Us | TSE Agency"
+  description="Discuss a business challenge, digital product or workflow improvement with TSE Agency."
+>
+  <SiteHeader />
+  <main class="inner-page contact-page">
+    <section class="contact-page-hero">
+      <div class="container contact-page-heading">
+        <p class="eyebrow eyebrow-light">Contact</p>
+        <h1>Let's make the<br /><em>next step clear.</em></h1>
+        <p>Tell us what you are trying to solve, improve or create. We will start with the context and work out the right conversation from there.</p>
+      </div>
+    </section>
+
+    <section class="contact-page-content">
+      <div class="container contact-page-grid">
+        <div class="contact-information">
+          <p class="eyebrow">Get in touch</p>
+          <h2>Start with<br /><em>the big picture.</em></h2>
+          <p>Share the challenge, the people it affects and what a better result would look like.</p>
+          <div class="contact-details contact-details-light">
+            <div><span class="contact-label">Email</span><a href={"mailto:" + site.email}>{site.email}</a></div>
+            {site.phones.map((phone) => <div><span class="contact-label">{phone.label}</span><a href={"tel:" + phone.tel}>{phone.value}</a></div>)}
+            <div><span class="contact-label">Location</span><span>{site.location}</span></div>
+            <div><span class="contact-label">Business hours</span><span>{site.hours}</span></div>
+          </div>
+          <a class="contact-whatsapp contact-whatsapp-dark" href={whatsappUrl} target="_blank" rel="noopener noreferrer"><span class="whatsapp-glyph" aria-hidden="true">↗</span> Prefer WhatsApp? Start a chat</a>
+        </div>
+        <ContactForm />
+      </div>
+    </section>
+
+    {faqs.length > 0 && (
+      <section class="faq-section section-pad">
+        <div class="container faq-grid">
+          <div class="faq-intro"><p class="eyebrow">A few useful details</p><h2>Good to know<br /><em>before we begin.</em></h2><p>Project-specific terms are set out in the proposal and agreement.</p></div>
+          <div class="faq-list">
+            {faqs.map((faq) => (
+              <details class="faq-item"><summary><span>{faq.data.question}</span><span class="faq-toggle" aria-hidden="true"></span></summary><p>{faq.data.answer}</p></details>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+  </main>
+  <SiteFooter />
+</BaseLayout>

@@ -1,0 +1,65 @@
+---
+import { whatsappUrl } from "@/config/site";
+
+const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isInsightsPath = currentPath.startsWith("/insights");
+const navItems = [
+  { label: "Approach", href: "/approach" },
+  { label: "Insights", href: "/insights" },
+  { label: "About", href: "/about" },
+];
+const serviceLinks = [
+  { label: "All Solutions Overview", href: "/services" },
+  { label: "Business Strategy & Transformation", href: "/services#strategy" },
+  { label: "Technology & Product Solutions", href: "/services#digital-products" },
+  { label: "Brand, Marketing & Growth", href: "/services#brand-growth" },
+  { label: "AI, Automation & Digital Operations", href: "/services#automation" },
+];
+---
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand-lockup" href="/" aria-label="TSE Agency home">
+      <img src="/brand/tse-brand-mark-burgundy.svg" width="78" height="62" alt="TSE Agency brand mark" />
+      <span class="brand-caption"><strong>AGENCY</strong><span>BUSINESS &amp; TECHNOLOGY</span></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <div class="nav-dropdown">
+        <a class="nav-dropdown-trigger" href="/services" aria-current={currentPath === "/services" ? "page" : undefined}>
+          Services
+        </a>
+        <div class="nav-dropdown-panel" aria-label="Services">
+          {serviceLinks.map((item) => (
+            <a href={item.href} aria-current={item.href === "/services" && currentPath === "/services" ? "page" : undefined}>
+              {item.label}<span aria-hidden="true">↗</span>
+            </a>
+          ))}
+        </div>
+      </div>
+      {navItems.map((item) => <a href={item.href} aria-current={(item.href === "/insights" ? isInsightsPath : currentPath === item.href) ? "page" : undefined}>{item.label}</a>)}
+    </nav>
+    <div class="header-actions">
+      <a class="button button-primary button-small" href="/contact">Contact us <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10 5l5 5-5 5" /></svg></a>
+      <details class="mobile-menu">
+        <summary aria-label="Open navigation menu"><span class="menu-lines" aria-hidden="true"><i></i><i></i></span></summary>
+        <nav class="mobile-menu-panel" aria-label="Mobile navigation">
+          <details class="mobile-service-group">
+            <summary>Services</summary>
+            <div class="mobile-service-links">
+              {serviceLinks.map((item) => <a href={item.href} aria-current={item.href === "/services" && currentPath === "/services" ? "page" : undefined}>{item.label}</a>)}
+            </div>
+          </details>
+          {navItems.map((item) => <a href={item.href} aria-current={currentPath === item.href ? "page" : undefined}>{item.label}</a>)}
+          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp us</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+<script>
+  const mobileMenu = document.querySelector<HTMLDetailsElement>(".mobile-menu");
+  mobileMenu?.querySelectorAll(".mobile-menu-panel a").forEach((link) => {
+    link.addEventListener("click", () => {
+      mobileMenu.open = false;
+    });
+  });
+</script>

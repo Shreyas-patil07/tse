@@ -1,0 +1,118 @@
+---
+import { site } from "@/config/site";
+const hasTurnstile = Boolean(site.turnstileSiteKey);
+---
+<div class="form-card">
+  <div class="form-card-heading">
+    <p class="eyebrow">Project enquiry</p>
+    <h3>Tell us what needs to work better.</h3>
+    <p>Share the context. We can discuss the right scope from there.</p>
+  </div>
+
+  <form
+    id="enquiry-form"
+    class="enquiry-form"
+    action="/api/enquiry"
+    method="post"
+    data-turnstile-ready={hasTurnstile ? "true" : "false"}
+  >
+    <div class="form-row">
+      <label>
+        <span>Your name</span>
+        <input name="name" autocomplete="name" required minlength="2" maxlength="120" placeholder="Name" />
+      </label>
+      <label>
+        <span>Email address</span>
+        <input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@company.com" />
+      </label>
+    </div>
+    <label>
+      <span>Company <small>(optional)</small></span>
+      <input name="companyName" autocomplete="organization" maxlength="160" placeholder="Company or organisation" />
+    </label>
+    <label>
+      <span>What would you like to improve?</span>
+      <textarea name="message" required minlength="20" maxlength="5000" rows="5" placeholder="A little about the challenge, current process, or product idea..."></textarea>
+    </label>
+
+    <label class="form-honeypot" aria-hidden="true">
+      Do not fill this field
+      <input name="website" tabindex="-1" autocomplete="off" />
+    </label>
+
+    {hasTurnstile ? (
+      <div class="turnstile-wrap">
+        <div class="cf-turnstile" data-sitekey={site.turnstileSiteKey} data-theme="light"></div>
+      </div>
+    ) : (
+      <p class="form-config-note">The secure enquiry form is being configured. Please email <a href={`mailto:${site.email}`}>{site.email}</a> in the meantime.</p>
+    )}
+
+    <button class="button button-primary form-submit" type="submit" disabled={!hasTurnstile}>
+      Send enquiry
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10 5l5 5-5 5" /></svg>
+    </button>
+    <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+    <p class="form-privacy">Your details are used to respond to this enquiry. Read our <a href="/privacy-policy">Privacy Policy</a> for details.</p>
+  </form>
+</div>
+
+{hasTurnstile && <script is:inline async defer src="https://challenges.cloudflare.com/turnstile/v0/api.js"></script>}
+
+<script>
+  declare global {
+    interface Window {
+      turnstile?: { reset: () => void };
+    }
+  }
+
+  const form = document.querySelector<HTMLFormElement>("#enquiry-form");
+  const status = document.querySelector<HTMLElement>("#form-status");
+
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!form || !status) return;
+
+    const submit = form.querySelector<HTMLButtonElement>("button[type='submit']");
+    const formData = new FormData(form);
+    const payload = Object.fromEntries(formData.entries());
+    const token = String(payload["cf-turnstile-response"] || "");
+
+    if (!token) {
+      status.textContent = "Complete the security check before sending your enquiry.";
+      status.dataset.state = "error";
+      return;
+    }
+
+    if (submit) {
+      submit.disabled = true;
+      submit.dataset.originalLabel = submit.textContent || "Send enquiry";
+      submit.textContent = "Sending…";
+    }
+    status.textContent = "Sending your enquiry…";
+    status.dataset.state = "pending";
+
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const result = (await response.json()) as { message?: string };
+      if (!response.ok) throw new Error(result.message || "Your enquiry could not be sent. Please try again.");
+      status.textContent = result.message || "Thank you. Your enquiry has been received.";
+      status.dataset.state = "success";
+      form.reset();
+      window.turnstile?.reset();
+    } catch (error) {
+      status.textContent = error instanceof Error ? error.message : "Something went wrong. Please email us instead.";
+      status.dataset.state = "error";
+      window.turnstile?.reset();
+    } finally {
+      if (submit) {
+        submit.disabled = form.dataset.turnstileReady !== "true";
+        submit.textContent = submit.dataset.originalLabel || "Send enquiry";
+      }
+    }
+  });
+</script>

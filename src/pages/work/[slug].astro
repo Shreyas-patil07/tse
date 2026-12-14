@@ -1,0 +1,44 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import SiteHeader from "@/components/SiteHeader.astro";
+import SiteFooter from "@/components/SiteFooter.astro";
+
+export async function getStaticPaths() {
+  const entries = await getCollection("caseStudies", ({ data }) => !data.draft);
+  return Promise.all(entries.map(async (entry) => {
+    const { Content } = await render(entry);
+    return { params: { slug: entry.id }, props: { entry, Content } };
+  }));
+}
+
+const { entry, Content } = Astro.props;
+---
+<BaseLayout title={entry.data.title + " | Selected Work | TSE Agency"} description={entry.data.summary}>
+  <SiteHeader />
+  <main class="inner-page work-detail-page">
+    <header class="page-hero work-detail-hero">
+      <div class="container page-hero-inner">
+        <p class="eyebrow">Selected work{entry.data.industry ? " · " + entry.data.industry : ""}</p>
+        <h1>{entry.data.title}</h1>
+        <p class="page-hero-lead">{entry.data.summary}</p>
+      </div>
+    </header>
+    <section class="work-detail-content">
+      <div class="container work-detail-inner">
+        <dl class="work-detail-facts">
+          {entry.data.client && <div><dt>Client</dt><dd>{entry.data.client}</dd></div>}
+          {entry.data.industry && <div><dt>Industry</dt><dd>{entry.data.industry}</dd></div>}
+          {entry.data.year && <div><dt>Year</dt><dd>{entry.data.year}</dd></div>}
+          {entry.data.services.length > 0 && <div><dt>Services</dt><dd>{entry.data.services.join(", ")}</dd></div>}
+        </dl>
+        {entry.data.challenge && <section class="work-detail-section"><h2>The challenge</h2><p>{entry.data.challenge}</p></section>}
+        {entry.data.approach && <section class="work-detail-section"><h2>The approach</h2><p>{entry.data.approach}</p></section>}
+        {entry.data.outcome && <section class="work-detail-section"><h2>The outcome</h2><p>{entry.data.outcome}</p></section>}
+        <article class="article-prose"><Content /></article>
+        <a class="article-return" href="/work">← Back to selected work</a>
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
+</BaseLayout>

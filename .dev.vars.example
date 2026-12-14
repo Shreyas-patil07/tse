@@ -1,0 +1,7 @@
+# Copy to .dev.vars for local Cloudflare Pages Functions development.
+# Never commit the populated .dev.vars file.
+TURNSTILE_SECRET_KEY=
+RESEND_API_KEY=
+ENQUIRY_TO_EMAIL=connect@tseagency.in
+ENQUIRY_FROM_EMAIL=
+TURNSTILE_ALLOWED_HOSTNAMES=localhost,127.0.0.1

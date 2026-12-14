@@ -1,0 +1,6 @@
+name = "tse-agency"
+compatibility_date = "2026-12-13"
+pages_build_output_dir = "./dist"
+
+# Add the D1 binding named DB in the Cloudflare Pages dashboard after creating
+# the database, or add the real database_id here. Do not commit secrets.

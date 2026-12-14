@@ -1,0 +1,68 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import SiteHeader from "@/components/SiteHeader.astro";
+import SiteFooter from "@/components/SiteFooter.astro";
+import { deliveryStages, engagementDeliverables } from "@/config/content";
+---
+<BaseLayout
+  title="Our Approach | TSE Agency"
+  description="A clear delivery process from discovery and strategy to implementation, handover and ongoing support."
+>
+  <SiteHeader />
+  <main class="inner-page approach-page">
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <p class="eyebrow">Our approach</p>
+        <h1>Thoughtful at the start.<br /><em>Clear all the way through.</em></h1>
+        <p class="page-hero-lead">A structured process keeps the work grounded in the original need—from the first conversation to the point your team takes it forward.</p>
+      </div>
+    </section>
+
+    <section class="approach-timeline section-pad">
+      <div class="container">
+        <div class="approach-intro-row">
+          <div><p class="eyebrow">The process</p><h2>Six stages.<br /><em>No guesswork.</em></h2></div>
+          <p>Not every engagement needs the same amount of work at each stage. The sequence provides a shared structure; the scope is shaped around the project.</p>
+        </div>
+        <div class="approach-stage-list">
+          {deliveryStages.map((stage) => (
+            <article class="approach-stage">
+              <span class="approach-stage-number">{stage.number}</span>
+              <div><h3>{stage.title}</h3><p class="approach-stage-summary">{stage.summary}</p></div>
+              <p class="approach-stage-detail">{stage.detail}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="engagement-section section-pad">
+      <div class="container">
+        <div class="home-section-heading">
+          <div><p class="eyebrow">A clear engagement</p><h2>Know what is being<br /><em>delivered—and why.</em></h2></div>
+          <p class="engagement-intro">Before work begins, the proposal should make the scope, review points and handover responsibilities understandable to everyone involved.</p>
+        </div>
+        <div class="engagement-grid">
+          {engagementDeliverables.map((item) => (
+            <article class="engagement-card">
+              <span>{item.number}</span>
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="approach-commitment">
+      <div class="container approach-commitment-inner">
+        <div><p class="eyebrow eyebrow-light">Before commitment</p><h2>Scope first.<br /><em>Then move with confidence.</em></h2></div>
+        <div class="approach-commitment-copy">
+          <p>Project proposals should identify milestones, responsibilities and acceptance criteria. Hosting, software, licences and other third-party costs should be listed separately from the project fee.</p>
+          <a class="button button-light" href="/contact">Discuss your project <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
+</BaseLayout>

@@ -1,0 +1,55 @@
+---
+import LegalPageLayout from "@/layouts/LegalPageLayout.astro";
+import { site } from "@/config/site";
+---
+<LegalPageLayout
+  title="Security Standards"
+  eyebrow="Security · Responsible information handling"
+  summary="An overview of how TSE Agency approaches security in website operations and client engagements."
+>
+  <p class="legal-lead">Security is considered throughout planning, implementation and handover. The exact controls for a project depend on its architecture, data sensitivity, operating environment and agreed scope. This page describes our approach; it is not a certification or a claim that every control below is active in every environment.</p>
+
+  <section>
+    <h2>1. Risk-led approach</h2>
+    <p>We aim to identify relevant assets, access paths, data flows, third-party dependencies and operational risks before selecting controls. Security requirements and responsibilities for a client project should be documented in its proposal, technical scope or separate agreement.</p>
+  </section>
+
+  <section>
+    <h2>2. Access and account ownership</h2>
+    <p>Where included in project scope, access should be limited to the people and systems that need it. We encourage individual accounts, least-privilege permissions, secure credential storage, multi-factor authentication where supported, and clear ownership of client infrastructure and accounts.</p>
+  </section>
+
+  <section>
+    <h2>3. Application and infrastructure practices</h2>
+    <p>Depending on the project, security work may include secure configuration, input validation, dependency review, patching, protected secrets, appropriate transport security, backup planning, logging and deployment safeguards. The selected controls and their implementation status should be confirmed for the specific system rather than assumed from this general overview.</p>
+  </section>
+
+  <section>
+    <h2>4. Information handling</h2>
+    <p>Information should be collected and shared only where needed for the agreed purpose. Project teams should use approved communication and storage channels, limit access to sensitive materials and avoid sending passwords, API keys or private credentials through public forms or ordinary email.</p>
+    <p>Website enquiries are protected against automated abuse with a honeypot field and, when configured, Cloudflare Turnstile verification. The verification provider processes signals needed to assess the submission.</p>
+  </section>
+
+  <section>
+    <h2>5. Third-party providers</h2>
+    <p>Web hosting, network protection, analytics, software platforms and other external services may form part of a website or project. Their security controls, availability and data handling are governed in part by their own documentation and terms. Relevant providers and responsibilities should be reviewed during project planning.</p>
+  </section>
+
+  <section>
+    <h2>6. Incident reporting</h2>
+    <p>To report a suspected security issue affecting this website or a TSE Agency engagement, contact <a href={`mailto:${site.email}`}>{site.email}</a>. Please include a clear description, the affected page or system, the potential impact and a way for us to follow up. Do not include passwords, private keys, personal records or other sensitive data in the initial report.</p>
+    <p>We will review reports in good faith and, where appropriate, coordinate next steps with the relevant service provider or client contact. Do not access, alter, download or disclose data that does not belong to you while investigating an issue.</p>
+  </section>
+
+  <section>
+    <h2>7. Certifications and assurance</h2>
+    <p>This page does not represent that TSE Agency or any particular project is certified against ISO 27001, SOC 2 or another security standard. Any formal certification, independent audit, penetration test, service-level commitment or compliance obligation must be evidenced and agreed separately in writing.</p>
+  </section>
+
+  <section>
+    <h2>8. Project-specific security requirements</h2>
+    <p>Clients with regulatory, contractual or internal security requirements should raise them before work begins. We can then assess the requirement against the proposed architecture, delivery scope, available providers and responsibilities of each party. Controls that are outside the agreed scope require separate discussion and approval.</p>
+  </section>
+
+  <p class="legal-contact-note">Security contact: <a href={`mailto:${site.email}`}>{site.email}</a> · TSE Agency, Mumbai, India</p>
+</LegalPageLayout>

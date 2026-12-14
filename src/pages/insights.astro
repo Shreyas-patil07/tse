@@ -1,0 +1,45 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import SiteHeader from "@/components/SiteHeader.astro";
+import SiteFooter from "@/components/SiteFooter.astro";
+
+const entries = (await getCollection("insights", ({ data }) => !data.draft))
+  .sort((a, b) => b.data.publishedAt.localeCompare(a.data.publishedAt));
+const formatDate = (value: string) =>
+  new Date(value + "T12:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
+---
+<BaseLayout
+  title="Insights & Perspectives | TSE Agency"
+  description="Practical perspectives on business strategy, digital products, engineering and connected operations."
+>
+  <SiteHeader />
+  <main class="inner-page insights-page">
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <p class="eyebrow">Insights & perspectives</p>
+        <h1>Better questions.<br /><em>More considered decisions.</em></h1>
+        <p class="page-hero-lead">Practical thinking on business, technology and the choices that turn ideas into useful work.</p>
+      </div>
+    </section>
+    <section class="insights-listing section-pad">
+      <div class="container">
+        {entries.length > 0 ? (
+          <div class="insights-page-grid">
+            {entries.map((entry) => (
+              <article class="insight-card">
+                <div class="insight-meta"><span>{entry.data.category}</span><time datetime={entry.data.publishedAt}>{formatDate(entry.data.publishedAt)}</time></div>
+                <h3><a href={"/insights/" + entry.id}>{entry.data.title}</a></h3>
+                <p>{entry.data.description}</p>
+                <a class="insight-read-link" href={"/insights/" + entry.id}>Read insight <span aria-hidden="true">↗</span></a>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <p class="insights-empty">New perspectives are being prepared. Please check back soon.</p>
+        )}
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
+</BaseLayout>
