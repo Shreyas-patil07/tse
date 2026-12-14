@@ -4,7 +4,7 @@ export const site = {
   name: "TSE Agency",
   description:
     "Business and technology solutions for operational challenges, digital products and connected workflows.",
-  url: (import.meta.env.PUBLIC_SITE_URL || "https://tse-agency-pr-ee53.vercel.app").replace(/\/$/, ""),
+  url: (import.meta.env.PUBLIC_SITE_URL || "https://tse-agency.vercel.app").replace(/\/$/, ""),
   email: "connect@tseagency.in",
   phones: [
     { label: "Project desk", value: "+91 96536 04788", tel: "+919653604788" },
