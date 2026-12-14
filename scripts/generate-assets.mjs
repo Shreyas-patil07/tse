@@ -13,7 +13,7 @@ const brandPath = publicDir + "/brand/tse-brand-mark-burgundy.svg";
 let brandSvg = await readFile(brandPath, "utf8");
 
 brandSvg = brandSvg.replace(
-  /<svg\\b([^>]*)>/i,
+  /<svg\b([^>]*)>/i,
   (_match, attributes) => '<svg' + attributes + ' width="1320" height="520">',
 );
 brandSvg = brandSvg.replace(/fill=["']#[0-9a-f]{6}["']/gi, 'fill="#FAF5EE"');
