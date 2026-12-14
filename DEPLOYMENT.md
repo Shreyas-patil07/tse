@@ -22,7 +22,7 @@ Set these in Project → Settings → Environment Variables. Apply public build 
 
 | Name | Scope | Purpose |
 | --- | --- | --- |
-| `PUBLIC_SITE_URL` | Build-time | Canonical site origin. Initial Vercel default: `https://tse-agency-pr-ee53.vercel.app`. Replace with the final custom domain when attached. |
+| `PUBLIC_SITE_URL` | Build-time | Canonical site origin. Initial Vercel default: `https://tse-agency.vercel.app`. Replace with the final custom domain when attached. |
 | `PUBLIC_WHATSAPP_NUMBER` | Build-time | WhatsApp number in international digits, no spaces or plus sign. |
 | `PUBLIC_TURNSTILE_SITE_KEY` | Build-time | Public Cloudflare Turnstile site key; required to enable the enquiry form. |
 | `TURNSTILE_SECRET_KEY` | Runtime secret | Server-side Turnstile verification. |
