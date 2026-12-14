@@ -16,8 +16,8 @@ const {
   noindex = false,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).toString();
-const socialImage = new URL("/brand/tse-agency-og.jpg", site.url).toString();
-const socialImageAlt = "TSE Agency — Business & Technology Consultancy and Solutions";
+const socialImage = new URL("/brand/tse-agency-og.jpg?v=20261214-cta", site.url).toString();
+const socialImageAlt = "TSE Agency — Make your next move matter. Start a conversation about business strategy, digital design and practical technology."
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
