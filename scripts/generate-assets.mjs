@@ -13,7 +13,7 @@ const brandPath = publicDir + "/brand/tse-brand-mark-burgundy.svg";
 let brandSvg = await readFile(brandPath, "utf8");
 
 brandSvg = brandSvg.replace(
-  /<svg\b([^>]*)>/i,
+  /<svg\\b([^>]*)>/i,
   (_match, attributes) => '<svg' + attributes + ' width="1320" height="520">',
 );
 brandSvg = brandSvg.replace(/fill=["']#[0-9a-f]{6}["']/gi, 'fill="#FAF5EE"');
@@ -57,15 +57,8 @@ if (jpeg.byteLength >= 300_000) {
   throw new Error("Open Graph image exceeds 300 KB (" + jpeg.byteLength + " bytes).");
 }
 
-const ogDirectory = publicDir + "/og";
 const brandDirectory = publicDir + "/brand";
-await Promise.all([
-  mkdir(ogDirectory, { recursive: true }),
-  mkdir(brandDirectory, { recursive: true }),
-]);
-await Promise.all([
-  writeFile(ogDirectory + "/tse-agency.jpg", jpeg),
-  writeFile(brandDirectory + "/tse-agency-og.jpg", jpeg),
-]);
+await mkdir(brandDirectory, { recursive: true });
+await writeFile(brandDirectory + "/tse-agency-og.jpg", jpeg);
 
 console.log("Generated favicons and centred 1200×630 TSE Open Graph image (" + Math.round(jpeg.byteLength / 1024) + " KB).");
