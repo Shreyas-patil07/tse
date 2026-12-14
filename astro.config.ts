@@ -3,7 +3,7 @@ import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
-  site: process.env.PUBLIC_SITE_URL || "https://tse-agency-pr-ee53.vercel.app",
+  site: process.env.PUBLIC_SITE_URL || "https://tse-agency.vercel.app",
   output: "static",
   // The source SVG is a repository-authored asset, not user-supplied content.
   image: { dangerouslyProcessSVG: true },
