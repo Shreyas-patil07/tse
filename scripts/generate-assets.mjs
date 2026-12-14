@@ -34,6 +34,12 @@ if (!template.includes(placeholder)) {
   throw new Error("Open Graph template is missing its brand-mark slot.");
 }
 
+for (const requiredCopy of ["Make your next move", "matter.", "START A CONVERSATION"]) {
+  if (!template.includes(requiredCopy)) {
+    throw new Error("Open Graph artwork is missing required conversion copy: " + requiredCopy);
+  }
+}
+
 const backgroundSvg = template.replace(placeholder, "");
 const backgroundPng = await sharp(Buffer.from(backgroundSvg)).png().toBuffer();
 
@@ -52,7 +58,14 @@ if (jpeg.byteLength >= 300_000) {
 }
 
 const ogDirectory = publicDir + "/og";
-await mkdir(ogDirectory, { recursive: true });
-await writeFile(ogDirectory + "/tse-agency.jpg", jpeg);
+const brandDirectory = publicDir + "/brand";
+await Promise.all([
+  mkdir(ogDirectory, { recursive: true }),
+  mkdir(brandDirectory, { recursive: true }),
+]);
+await Promise.all([
+  writeFile(ogDirectory + "/tse-agency.jpg", jpeg),
+  writeFile(brandDirectory + "/tse-agency-og.jpg", jpeg),
+]);
 
 console.log("Generated favicons and centred 1200×630 TSE Open Graph image (" + Math.round(jpeg.byteLength / 1024) + " KB).");
