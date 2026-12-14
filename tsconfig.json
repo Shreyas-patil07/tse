@@ -19,7 +19,6 @@
   "exclude": [
     "dist",
     ".wrangler",
-    "old source file",
     "node_modules"
   ]
 }
